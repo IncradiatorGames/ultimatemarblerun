@@ -12,3 +12,52 @@ a.button { display: inline-block; margin: 8px; padding: 14px 24px; border-radius
 .soon { opacity: 0.6; pointer-events: none; }
 .todo { background: #ffeb3b; color: #000; padding: 0 4px; }
 footer { text-align: center; color: #b9a6dd; font-size: 14px; padding: 24px; }
+
+/* 11-18: the new home page */
+.tagline { font-size: 22px; font-weight: bold; color: #ffb3e6; }
+.soon-line { color: #b9a6dd; font-size: 15px; margin-top: 0; }
+html { scroll-behavior: smooth; }
+
+/* THE GALLERY: a grid of portrait pictures (3 across, 2 on a phone); tap one to see it big */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gallery .shot:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }   /* an odd last one in the middle */
+}
+.gallery .shot { padding: 0; border: 3px solid #ff73cc; border-radius: 16px; background: #1a0a33; overflow: hidden; cursor: zoom-in;
+                 aspect-ratio: 9 / 16; transition: transform 0.15s ease, border-color 0.15s ease; }
+.gallery .shot:hover, .gallery .shot:focus-visible { transform: scale(1.03); border-color: #ffb3e6; outline: none; }
+.gallery .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-hint { color: #b9a6dd; font-size: 14px; }
+
+/* THE VIDEOS: a 16:9 box - our picture and a Play button, then YouTube's player for the playlist */
+.video { position: relative; aspect-ratio: 16 / 9; border: 3px solid #ff73cc; border-radius: 16px; overflow: hidden;
+         background: #1a0a33 center / cover no-repeat; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-play { position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; gap: 10px; background: rgba(26, 10, 51, 0.45); color: #fff; font: bold 18px system-ui, sans-serif; }
+.video-play:hover .video-icon, .video-play:focus-visible .video-icon { transform: scale(1.08); background: #ff73cc; }
+.video-play:focus-visible { outline: 3px solid #ffb3e6; outline-offset: -6px; }
+.video-icon { width: 76px; height: 76px; border-radius: 50%; background: rgba(26, 10, 51, 0.9); border: 3px solid #ff73cc; position: relative;
+              transition: transform 0.15s ease, background 0.15s ease; }
+.video-icon::after { content: ""; position: absolute; left: 30px; top: 21px; border-style: solid; border-width: 17px 0 17px 26px;
+                     border-color: transparent transparent transparent #fff; }
+.video-label { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); }
+.video-soon { display: none; }
+.video.soon .video-play { display: none; }
+.video.soon .video-soon { display: flex; position: absolute; inset: 0; margin: 0; align-items: center; justify-content: center;
+                          background: rgba(26, 10, 51, 0.6); color: #fff; font-weight: bold; font-size: 20px; }
+.video.soon + .video-hint { display: none; }
+
+/* the big view */
+.lightbox { position: fixed; inset: 0; z-index: 10; background: rgba(10, 4, 22, 0.94); display: flex; align-items: center; justify-content: center; }
+.lightbox[hidden] { display: none; }
+.lb-img { max-width: 92vw; max-height: 86vh; border-radius: 14px; border: 3px solid #ff73cc; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+.lightbox button { position: absolute; background: rgba(26, 10, 51, 0.85); color: #fff; border: 2px solid #ff73cc; border-radius: 50%;
+                   width: 48px; height: 48px; font-size: 30px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.lightbox button:hover, .lightbox button:focus-visible { background: #ff73cc; outline: none; }
+.lb-close { top: 16px; right: 16px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lb-count { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; margin: 0; color: #e8dcff; font-size: 15px; }
+@media (max-width: 480px) { .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } .lb-prev { left: 24px; } .lb-next { right: 24px; } .lb-count { bottom: 22px; } }
