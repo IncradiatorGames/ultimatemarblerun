@@ -18,8 +18,8 @@ footer { text-align: center; color: #b9a6dd; font-size: 14px; padding: 24px; }
 .soon-line { color: #b9a6dd; font-size: 15px; margin-top: 0; }
 html { scroll-behavior: smooth; }
 
-/* THE GALLERY: a grid of portrait pictures (3 across, 2 on a phone); tap one to see it big */
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+/* THE GALLERY: a grid of portrait pictures (4 across, 2 on a phone); tap one to see it big */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 @media (max-width: 480px) {
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .gallery .shot:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }   /* an odd last one in the middle */
